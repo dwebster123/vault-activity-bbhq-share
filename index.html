@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vault Flow Chart - BbhQpnex9btpNqzYgL3REpTPZsAeJ3VGYtV1mmLhQ7oc</title>
+  <style>
+    :root {
+      --bg: #f3ede2;
+      --bg-deep: #e8ddcb;
+      --panel: rgba(255, 251, 245, 0.92);
+      --panel-strong: #fff8ef;
+      --ink: #1f2735;
+      --muted: #697283;
+      --line: #d7cab7;
+      --line-strong: #9d8d76;
+      --hero: #1f3047;
+      --hero-ink: #f7f2ea;
+      --vault: #e4efff;
+      --treasury: #e6f6ef;
+      --jupiter: #e8f6ea;
+      --aster: #ffe9df;
+      --program: #fff3d9;
+      --shadow: 0 22px 48px rgba(44, 37, 26, 0.12);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 24px 56px;
+      background:
+        radial-gradient(circle at top left, rgba(104, 140, 194, 0.18), transparent 26%),
+        radial-gradient(circle at top right, rgba(204, 160, 112, 0.16), transparent 24%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+      color: var(--ink);
+      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    .page {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    h1,
+    h2 {
+      font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    }
+
+    p,
+    ul,
+    ol {
+      margin: 0;
+    }
+
+    code {
+      font-size: 0.94em;
+      word-break: break-all;
+      font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+      background: rgba(31, 39, 53, 0.06);
+      padding: 0.15em 0.45em;
+      border-radius: 999px;
+    }
+
+    .panel {
+      margin: 0 auto 20px;
+      padding: 28px;
+      background: var(--panel);
+      border: 1px solid rgba(157, 141, 118, 0.35);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top right, rgba(127, 190, 255, 0.28), transparent 24%),
+        radial-gradient(circle at left center, rgba(255, 223, 150, 0.14), transparent 18%),
+        linear-gradient(145deg, #223852 0%, #162334 100%);
+      color: var(--hero-ink);
+      border: 0;
+      box-shadow: 0 28px 72px rgba(19, 30, 46, 0.34);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -40% 45%;
+      height: 360px;
+      background: radial-gradient(circle, rgba(244, 204, 140, 0.24), transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(247, 242, 234, 0.88);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 4vw, 4rem);
+      margin-bottom: 14px;
+    }
+
+    .hero-copy {
+      max-width: 860px;
+      font-size: 1.06rem;
+      color: rgba(247, 242, 234, 0.9);
+    }
+
+    .hero-copy p + p {
+      margin-top: 10px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .metric {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .metric-label {
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(247, 242, 234, 0.72);
+    }
+
+    .metric-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .metric-note {
+      margin-top: 4px;
+      font-size: 0.9rem;
+      color: rgba(247, 242, 234, 0.78);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(157, 141, 118, 0.35);
+    }
+
+    .section-head h2 {
+      font-size: 1.8rem;
+    }
+
+    .section-head p {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(31, 39, 53, 0.05);
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .chip::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--line-strong);
+    }
+
+    .chip.vault::before {
+      background: #6a8bb6;
+    }
+
+    .chip.jupiter::before {
+      background: #5d9a6c;
+    }
+
+    .chip.aster::before {
+      background: #d07a47;
+    }
+
+    .chip.program::before {
+      background: #cfa44d;
+    }
+
+    .chart-wrap {
+      overflow-x: auto;
+      padding: 20px;
+      border: 1px solid rgba(157, 141, 118, 0.3);
+      border-radius: 22px;
+      background:
+        linear-gradient(180deg, rgba(247, 243, 235, 0.95), rgba(241, 233, 220, 0.9));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .architecture {
+      display: grid;
+      gap: 22px;
+    }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr) 64px minmax(0, 1.2fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .flow-arrow {
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      color: #53657d;
+      font-weight: 700;
+    }
+
+    .stage-card {
+      padding: 18px 18px 16px;
+      border-radius: 22px;
+      border: 1px solid rgba(77, 88, 103, 0.12);
+      box-shadow: 0 14px 30px rgba(48, 40, 28, 0.08);
+      background: rgba(255, 252, 247, 0.92);
+    }
+
+    .stage-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.18rem;
+      color: #1e2b3c;
+    }
+
+    .stage-card p + p {
+      margin-top: 8px;
+    }
+
+    .stage-card.depositor {
+      background: linear-gradient(180deg, #fff8ee 0%, #fff1db 100%);
+    }
+
+    .stage-card.vault {
+      background: linear-gradient(180deg, #edf5ff 0%, #ddeafc 100%);
+    }
+
+    .stage-card.treasury {
+      background: linear-gradient(180deg, #eef8f0 0%, #ddf0e4 100%);
+    }
+
+    .stack-shell {
+      display: grid;
+      gap: 18px;
+      padding: 20px;
+      border-radius: 24px;
+      border: 1px solid rgba(83, 101, 125, 0.16);
+      background: linear-gradient(180deg, rgba(251, 248, 241, 0.96), rgba(247, 241, 231, 0.92));
+    }
+
+    .stack-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .stack-header p {
+      max-width: 760px;
+      color: var(--muted);
+    }
+
+    .stack-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(49, 69, 94, 0.08);
+      color: #31455e;
+      font-size: 0.86rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .allocation-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .stack-card {
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid rgba(83, 101, 125, 0.14);
+      background: rgba(255, 255, 255, 0.84);
+    }
+
+    .stack-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.08rem;
+      color: #1f2c3d;
+    }
+
+    .stack-card p + p,
+    .stack-card ul + p {
+      margin-top: 8px;
+    }
+
+    .stack-card ul {
+      padding-left: 18px;
+      margin: 0;
+      color: #3b4a5d;
+    }
+
+    .stack-card li + li {
+      margin-top: 7px;
+    }
+
+    .stack-card.cobo {
+      background: linear-gradient(180deg, #fffaf2 0%, #f9efe0 100%);
+    }
+
+    .stack-card.squads {
+      background: linear-gradient(180deg, #eef4ff 0%, #e4edff 100%);
+    }
+
+    .stack-card.rules {
+      background: linear-gradient(180deg, #eef8f1 0%, #e0f0e6 100%);
+    }
+
+    .stack-card.accounting {
+      background: linear-gradient(180deg, #f8f2ff 0%, #ede3ff 100%);
+    }
+
+    .stack-card.idle {
+      background: linear-gradient(180deg, #fff8eb 0%, #fcebcf 100%);
+    }
+
+    .stack-card.deployed {
+      background: linear-gradient(180deg, #eef8f0 0%, #dff1e4 100%);
+    }
+
+    .wallet-pill {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(31, 39, 53, 0.08);
+      color: #233246;
+      font-weight: 700;
+    }
+
+    .branch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .branch-card {
+      padding: 20px;
+      border-radius: 22px;
+      border: 1px solid rgba(83, 101, 125, 0.14);
+      box-shadow: 0 12px 28px rgba(48, 40, 28, 0.08);
+    }
+
+    .branch-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.14rem;
+      color: #1f2c3d;
+    }
+
+    .branch-card.jupiter {
+      background: linear-gradient(180deg, #eef8f0 0%, #e3f2e6 100%);
+    }
+
+    .branch-card.aster {
+      background: linear-gradient(180deg, #fff1ea 0%, #ffe5da 100%);
+    }
+
+    .path-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(49, 69, 94, 0.08);
+      color: #31455e;
+      font-size: 0.87rem;
+      font-weight: 700;
+    }
+
+    .guardrail-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .guardrail {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(83, 101, 125, 0.14);
+    }
+
+    .guardrail strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #223247;
+      font-size: 0.98rem;
+    }
+
+    .guardrail p {
+      color: #506176;
+      font-size: 0.92rem;
+    }
+
+    .mermaid-wrap {
+      padding: 10px;
+      border-radius: 20px;
+      background: rgba(255, 252, 247, 0.7);
+      border: 1px solid rgba(83, 101, 125, 0.12);
+    }
+
+    .mermaid {
+      min-width: 960px;
+    }
+
+    .mermaid-note-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .mermaid-note {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(83, 101, 125, 0.14);
+    }
+
+    .mermaid-note strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #223247;
+      font-size: 0.98rem;
+    }
+
+    .mermaid-note p {
+      color: #506176;
+      font-size: 0.93rem;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      min-width: 1560px;
+      height: auto;
+    }
+
+    .node {
+      fill: #fffdf9;
+      stroke: rgba(58, 68, 86, 0.22);
+      stroke-width: 1.5;
+      filter: drop-shadow(0 12px 18px rgba(41, 36, 30, 0.10));
+    }
+
+    .node.depositor {
+      fill: #fff7ea;
+    }
+
+    .node.vault {
+      fill: var(--vault);
+    }
+
+    .node.treasury {
+      fill: var(--treasury);
+    }
+
+    .node.jupiter {
+      fill: var(--jupiter);
+    }
+
+    .node.aster {
+      fill: var(--aster);
+    }
+
+    .node.program {
+      fill: var(--program);
+    }
+
+    .node.control {
+      fill: #f7f1e6;
+      stroke: rgba(77, 88, 103, 0.25);
+      stroke-dasharray: 7 6;
+    }
+
+    .title {
+      font-size: 18px;
+      font-weight: 800;
+      fill: #192230;
+    }
+
+    .sub {
+      font-size: 12.5px;
+      fill: #3d4a5d;
+    }
+
+    .arrow {
+      fill: none;
+      stroke: #31455e;
+      stroke-width: 3;
+      marker-end: url(#arrow);
+    }
+
+    .arrow.dashed {
+      stroke-dasharray: 10 8;
+    }
+
+    .label {
+      font-size: 12px;
+      font-weight: 700;
+      fill: #31455e;
+      letter-spacing: 0.01em;
+    }
+
+    .legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(31, 39, 53, 0.05);
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .swatch {
+      width: 24px;
+      height: 0;
+      border-top: 3px solid #31455e;
+    }
+
+    .swatch.dashed {
+      border-top-style: dashed;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid rgba(157, 141, 118, 0.35);
+      border-radius: 20px;
+      background: rgba(255, 252, 247, 0.9);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(157, 141, 118, 0.2);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: #f7efe2;
+      color: #334154;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      z-index: 1;
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(245, 239, 229, 0.55);
+    }
+
+    tbody tr:hover {
+      background: rgba(228, 239, 255, 0.45);
+    }
+
+    .summary-table td:first-child {
+      width: 260px;
+      font-weight: 700;
+      color: #243141;
+    }
+
+    .note {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(106, 139, 182, 0.08);
+      color: #334154;
+    }
+
+    @media (max-width: 1080px) {
+      .metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .flow-row,
+      .allocation-grid,
+      .mermaid-note-grid,
+      .stack-grid,
+      .branch-grid,
+      .guardrail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-arrow {
+        min-height: 42px;
+        font-size: 1.6rem;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: start;
+      }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 20px 14px 40px;
+      }
+
+      .panel {
+        padding: 20px;
+        border-radius: 20px;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .metric-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stack-header {
+        flex-direction: column;
+      }
+
+      table {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+  <section class="panel hero">
+    <div class="eyebrow">Vault Flow Brief</div>
+    <h1>Cross-Platform JLP Fund Flow</h1>
+    <div class="hero-copy">
+      <p>Vault account: <code>BbhQpnex9btpNqzYgL3REpTPZsAeJ3VGYtV1mmLhQ7oc</code></p>
+      <p>Plain-English read: depositors send USDC into the vault, the vault mints LP/share tokens back to depositor wallets for accounting, and then the vault splits capital into idle funds and deployed strategy funds. The deployed strategy leg routes into treasury wallet <code>B7bM...VRJG</code>, which then feeds the Jupiter and Aster paths.</p>
+      <p>This version shows the safer control design Prime described: Keyvault is a required multisig signer, Prime should not be able to meet threshold alone, and Cobo plus Squads sit around the same treasury stack rather than being separate money destinations.</p>
+      <p class="small" style="color: rgba(247, 242, 234, 0.78);">This page intentionally hides most of the internal router clutter so the money path is easier to follow.</p>
+    </div>
+    <div class="metric-grid">
+      <div class="metric">
+        <div class="metric-label">Helius Window</div>
+        <div class="metric-value">Apr 10 to Apr 14, 2026</div>
+        <div class="metric-note">01:51:13 PDT through 12:44:26 PDT</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Investor Deposits</div>
+        <div class="metric-value">2,500 USDC</div>
+        <div class="metric-note">Across 3 external funding deposits</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">LP Shares Minted</div>
+        <div class="metric-value">2,500.020255192</div>
+        <div class="metric-note">AX6A...2HRG minted back to depositors</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Current Split</div>
+        <div class="metric-value">~500 Idle / ~2,000 Deployed</div>
+        <div class="metric-note">Apr 15, 2026 vault snapshot</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head">
+      <div>
+        <h2>Simple Fund Flow</h2>
+      </div>
+      <p>This chart follows the money in plain English from deposit to receipt token to idle capital and deployed strategy capital.</p>
+    </div>
+    <div class="chip-row">
+      <span class="chip vault">Starts with the investor deposit</span>
+      <span class="chip vault">Shows the LP/share token receipt clearly</span>
+      <span class="chip vault">Separates idle money from deployed money</span>
+      <span class="chip jupiter">Shows the Jupiter borrowing and collateral path</span>
+      <span class="chip aster">Shows the Aster hedge path</span>
+      <span class="chip program">Keeps the confirmed downstream wallet path visible</span>
+    </div>
+    <div class="chart-wrap">
+      <div class="mermaid-wrap">
+        <div class="mermaid">
+flowchart LR
+    A["Depositor sends<br/>2,500 USDC"] --> B["Voltr vault<br/>BbhQ...Q7oc"]
+    B --> C["LP/share token receipt<br/>AX6A...2HRG"]
+    C -. "Receipt goes back to depositor address" .-> A
+    B --> D["Idle funds bucket<br/>~500 USDC stays in Voltr vault"]
+    B --> E["Deployed strategy bucket<br/>~2,000 USDC enters strategy"]
+
+    subgraph K["Cobo custody umbrella"]
+        J["Cobo + Squads approval layer<br/>Controls treasury actions"]
+        E --> F["Treasury stack<br/>B7bM...VRJG"]
+        F --> G["Jupiter path<br/>Borrowing / collateral management"]
+        F --> H["Aster hedge wallet<br/>CVQM...UpsA"]
+        H --> I["Aster Treasury Program<br/>Hedge execution"]
+        J -.-> F
+    end
+
+    classDef investor fill:#fff8ee,stroke:#d8b98a,color:#1f2735;
+    classDef vault fill:#edf5ff,stroke:#8aa7cf,color:#1f2735;
+    classDef idle fill:#fff8eb,stroke:#e0c06d,color:#1f2735;
+    classDef treasury fill:#eef8f0,stroke:#8bb69a,color:#1f2735;
+    classDef jupiter fill:#eef8f0,stroke:#6ea582,color:#1f2735;
+    classDef aster fill:#fff1ea,stroke:#d28760,color:#1f2735;
+    classDef control fill:#f8f2ff,stroke:#b198d8,color:#1f2735;
+
+    class A,C investor;
+    class B vault;
+    class D idle;
+    class E,F treasury;
+    class G jupiter;
+    class H,I aster;
+    class J control;
+    style K fill:#f8f2ff,stroke:#d2bde8,stroke-width:2px,color:#1f2735;
+        </div>
+      </div>
+        <div class="mermaid-note-grid">
+        <div class="mermaid-note">
+          <strong>What the investor gets back</strong>
+          <p>The vault sends back an LP/share token to the depositor wallet. Think of it like a receipt that tracks ownership in the vault.</p>
+        </div>
+        <div class="mermaid-note">
+          <strong>Why some money looks idle</strong>
+          <p>Not every deposited dollar is deployed immediately. The current vault snapshot shows about <code>500 USDC</code> still sitting idle inside the Voltr vault and about <code>2,000 USDC</code> actively deployed.</p>
+        </div>
+        <div class="mermaid-note">
+          <strong>Where Cobo sits</strong>
+          <p>The light <code>Cobo custody umbrella</code> box starts only after money moves into the deployed strategy path. The idle bucket is shown outside that box because it appears to remain inside the Voltr vault layer.</p>
+        </div>
+      </div>
+    </div>
+    <div class="guardrail-grid" style="margin-top: 18px;">
+      <article class="guardrail">
+        <strong>Required signer</strong>
+        <p>Keyvault should be one of the required multisig signers.</p>
+      </article>
+      <article class="guardrail">
+        <strong>No Prime-only threshold</strong>
+        <p>Prime should not control enough signers or approvers to act alone.</p>
+      </article>
+      <article class="guardrail">
+        <strong>Cobo admin split</strong>
+        <p>Cobo org admins and approvers should not all sit with Prime.</p>
+      </article>
+      <article class="guardrail">
+        <strong>Whitelisted venues</strong>
+        <p>Only the approved Jupiter and Aster paths should be allowed.</p>
+      </article>
+      <article class="guardrail">
+        <strong>Change control</strong>
+        <p>Squads members, thresholds, and Cobo policy changes should require Keyvault approval.</p>
+      </article>
+    </div>
+    <p class="note">What is directly confirmed on-chain: depositors send in <code>2,500 USDC</code>; the vault mints about <code>2,500.020255192</code> LP/share tokens back to depositor wallets; the April 15, 2026 vault snapshot shows about <code>2,000.000002 USDC</code> in the enabled strategy position and the remaining roughly <code>500 USDC</code> as idle or undeployed capital still at the vault layer; the deployed strategy leg routes into <code>B7bM...VRJG</code>; <code>B7bM...VRJG</code> holds JLP and executes strategy transactions; <code>B7bM...VRJG</code> sends JLP to <code>CVQM...UpsA</code>; and <code>CVQM...UpsA</code> touches the Aster Treasury Program. What is added here as the safer design assumption: Cobo and Squads both sit around the deployed treasury stack, with Keyvault as a required approver and Prime unable to operate unilaterally.</p>
+  </section>
+
+  <section class="panel">
+    <div class="section-head">
+      <div>
+        <h2>Simple Summary</h2>
+      </div>
+      <p>A compressed plain-English version of the same flow, step by step.</p>
+    </div>
+    <div class="table-wrap">
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th>Step</th>
+          <th>What it means</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. Depositors -> Vault</td>
+          <td>Users put <code>2,500 USDC</code> into the vault strategy.</td>
+        </tr>
+        <tr>
+          <td>2. Vault -> LP/share token</td>
+          <td>The vault mints LP/share tokens back to depositor wallets for accounting. The observed minted total is about <code>2,500.020255192 AX6A...2HRG</code>.</td>
+        </tr>
+        <tr>
+          <td>3. Vault -> Idle funds bucket</td>
+          <td>Based on the April 15, 2026 vault snapshot, roughly <code>500 USDC</code> appears to remain idle or undeployed at the vault layer.</td>
+        </tr>
+        <tr>
+          <td>4. Vault -> Treasury stack</td>
+          <td>Based on the same April 15, 2026 snapshot, about <code>2,000.000002 USDC</code> is deployed into the enabled strategy position. That deployed leg is what routes into the treasury stack around <code>B7bM...VRJG</code>.</td>
+        </tr>
+        <tr>
+          <td>5. Treasury stack -> Jupiter side</td>
+          <td>Part of the deployed treasury is used in a Jupiter-related strategy. In the safer design, this should happen only after the treasury stack approves the action through Cobo policy plus Squads multisig approval. The cleanest observed example is on April 14, 2026 at 12:56:00 PDT: 100 USDC goes out and Jupiter-side assets come back, including 100.038214 JupUSD and 26.098895 JLP.</td>
+        </tr>
+        <tr>
+          <td>6. Treasury stack -> Aster hedge</td>
+          <td>Another part of the deployed treasury goes to <code>CVQM...UpsA</code> as JLP, which appears to be the Aster hedge wallet. In the safer design, this should still be controlled by the same treasury stack and not be a free-standing wallet path Prime can use without Keyvault approval.</td>
+        </tr>
+        <tr>
+          <td>7. Aster hedge -> Aster program</td>
+          <td><code>CVQM...UpsA</code> then interacts with the Aster Treasury Program <code>EhUtR...bmN2c</code>, which is the hedge/program side of the flow.</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head">
+      <div>
+        <h2>Detailed Vault-Linked Transactions</h2>
+      </div>
+      <p>The raw vault-linked events below preserve the full audit trail behind the simplified story above.</p>
+    </div>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>PT time</th>
+          <th>Type</th>
+          <th>Signature</th>
+          <th>Observed flow</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2026-04-10 01:51:13 PDT</td>
+          <td>CREATE</td>
+          <td><code>Gok6gCqnAP1H6YyDRtdAhh5D5a2pwiZTCS1v5VfiKxQWcYApH2SFPXetqaca43Vt8tjvfaVVyVhqsTNZ25AeihS</code></td>
+          <td>0.007349760 SOL into vault; SOL also seeded share-mint and support accounts</td>
+        </tr>
+        <tr>
+          <td>2026-04-10 01:51:49 PDT</td>
+          <td>UPDATE</td>
+          <td><code>91WBNuVg9bZCwfWqLVPyY6uVwVjkKXe6RrGevhXEyW8XwiXw734F6TA1MT1PYDXQEQXdXd27Uu2nkH3R7fSaRth</code></td>
+          <td>Config-style update; no token movement surfaced</td>
+        </tr>
+        <tr>
+          <td>2026-04-10 02:12:41 PDT</td>
+          <td>DEPOSIT</td>
+          <td><code>5dYj7nMvKV6VK6kaWsCA8D8sXiCHWNCyLvpfA9QQPwvLSnFY7fyDBH7Kb4jo4xWCFBUxhz6r1Hmnh9PiVnNZqfkG</code></td>
+          <td>100 USDC in from CkHV...SbXn; 99.999999 share tokens minted back</td>
+        </tr>
+        <tr>
+          <td>2026-04-10 05:50:58 PDT</td>
+          <td>INITIALIZE</td>
+          <td><code>4RtdVh4uevVGMyV6tX3s4vYjfCtKhKDKc5TWS6E2rPVHAeEpyWbFzBPqAZ5bkzCvNJNUp9YjG9oX5oJ3pbCFhAbL</code></td>
+          <td>Support accounts funded with SOL</td>
+        </tr>
+        <tr>
+          <td>2026-04-10 06:27:03 PDT</td>
+          <td>DEPOSIT</td>
+          <td><code>2nQQXaHQQcA7YG3AaBzYEgoX46vkArWwY6obvR4PhE9XdDx5NNtVFqZ31omaf4vAaiWgBNEDfqCBuEvyEuEn23rG</code></td>
+          <td>10 USDC routed DZy5... -> 8RXa... -> B7bM...</td>
+        </tr>
+        <tr>
+          <td>2026-04-10 09:35:47 PDT</td>
+          <td>UNKNOWN</td>
+          <td><code>67Dfp4wNbbngJAjSbp2UxDSbpJdMV77SKvR6ZG4xaFL5xsuxfgEgRRBkFHeW8ASLESZj1TZjerMKLrs3PbW3d32X</code></td>
+          <td>No token/native delta surfaced by Helius</td>
+        </tr>
+        <tr>
+          <td>2026-04-10 09:51:25 PDT</td>
+          <td>DEPOSIT</td>
+          <td><code>3vqZeJdDq1QWHhJ2CwG5LxHqLbmeCgX3v6sJRTG6Xj4DB7W5ko8fhzVtpdthbt2mBUKgZXeB6oTyCZhsgE82Nu1z</code></td>
+          <td>2000 USDC in from GcYo...DUxw; 2000.016880160 share tokens minted back</td>
+        </tr>
+        <tr>
+          <td>2026-04-11 10:31:52 PDT</td>
+          <td>DEPOSIT</td>
+          <td><code>2DGuECCFuc6CaGREUFCWY5M7SBr9yx8HrNrjPyW8E3viuU8UnmEdVNa5N4UkqDQitvUa3vqFgE8z3B2AtqD42UT2</code></td>
+          <td>400 USDC in from GcYo...DUxw; 400.003376032 share tokens minted back</td>
+        </tr>
+        <tr>
+          <td>2026-04-13 23:46:09 PDT</td>
+          <td>UNKNOWN</td>
+          <td><code>jeBWR6A27TQf4tpb2dGCTDvpccMrtL2nr6LNkjFHb8Zz32KEuZUfKCaqdeYCALp9tfc9RXfCN6wQd48Sz1326rj</code></td>
+          <td>No token/native delta surfaced by Helius</td>
+        </tr>
+        <tr>
+          <td>2026-04-13 23:46:33 PDT</td>
+          <td>DEPOSIT</td>
+          <td><code>2LrmsBTYQsqSygy6J48fe4cNQTYKthj6aVSFiYP3ZZBcHJS1soc7dqhqu2xYgbUKrDj6EaGMyDTZ33wLPVwjoGwd</code></td>
+          <td>Tagged as deposit, but Helius surfaced no balance change</td>
+        </tr>
+        <tr>
+          <td>2026-04-13 23:49:12 PDT</td>
+          <td>DEPOSIT</td>
+          <td><code>52KyffZipSf6BovZqPY5u6U137j5GyP9sVDnKeHzRY4eJF7VEzyvryZuxGDrgzFQt6FM3jFG1F4s3kgjSq72tLqv</code></td>
+          <td>Tagged as deposit, but Helius surfaced no balance change</td>
+        </tr>
+        <tr>
+          <td>2026-04-14 12:29:09 PDT</td>
+          <td>DEPOSIT</td>
+          <td><code>uVF5WqYj7HBuiMDenZwE5HvzFhHkuKiUyNyHRb2WbEJZSR7PcWhcmnCr1RQ3LPGBnVyyyty94F5W7LxX7soH2Wu</code></td>
+          <td>10 USDC routed DZy5... -> 8RXa... -> B7bM...</td>
+        </tr>
+        <tr>
+          <td>2026-04-14 12:44:26 PDT</td>
+          <td>DEPOSIT</td>
+          <td><code>2huv62Uvrx8bjAB8CvpoKFL9dBu5sQCmESJD443NPL7w3tsAydHeQLKvpxGCFxuGwXL5jZkud81K2hT4jb59ctDo</code></td>
+          <td>1980 USDC routed DZy5... -> 8RXa... -> B7bM...</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  </div>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'base',
+      securityLevel: 'loose',
+      flowchart: {
+        htmlLabels: true,
+        curve: 'basis'
+      },
+      themeVariables: {
+        fontFamily: 'Avenir Next, Segoe UI, Helvetica Neue, Arial, sans-serif',
+        primaryTextColor: '#1f2735',
+        primaryBorderColor: '#8aa7cf',
+        lineColor: '#53657d',
+        clusterBkg: '#fffaf2',
+        clusterBorder: '#d7cab7',
+        edgeLabelBackground: '#f7efe2'
+      }
+    });
+  </script>
+</body>
+</html>
