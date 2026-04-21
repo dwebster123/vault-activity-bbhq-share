@@ -728,7 +728,7 @@
     <div class="hero-copy">
       <p>Vault account: <code>BbhQpnex9btpNqzYgL3REpTPZsAeJ3VGYtV1mmLhQ7oc</code></p>
       <p>Plain-English read: depositors send USDC into the vault, the vault mints LP/share tokens back to depositor wallets for accounting, and then the vault splits capital into idle funds and deployed strategy funds. The deployed strategy leg routes into treasury wallet <code>B7bM...VRJG</code>, which then feeds the Jupiter and Aster paths.</p>
-      <p>This version shows the safer control design Prime described: Keyvault is a required multisig signer, Prime should not be able to meet threshold alone, and Cobo plus Squads sit around the same treasury stack rather than being separate money destinations.</p>
+      <p>This version reflects the control structure Prime described: Prime operates the strategy wallets inside the Cobo MPC stack, while Keyvault is added as a required controlling party for sensitive actions so Prime should not be able to act alone.</p>
       <p class="small" style="color: rgba(247, 242, 234, 0.78);">This page intentionally hides most of the internal router clutter so the money path is easier to follow.</p>
     </div>
     <div class="metric-grid">
@@ -760,7 +760,7 @@
       <div>
         <h2>Simple Fund Flow</h2>
       </div>
-      <p>This chart follows the money in plain English from deposit to receipt token to idle capital and deployed strategy capital.</p>
+      <p>This chart follows the money left to right. Solid arrows show where funds go, and dashed arrows show who controls sensitive actions.</p>
     </div>
     <div class="chip-row">
       <span class="chip vault">Starts with the investor deposit</span>
@@ -768,7 +768,7 @@
       <span class="chip vault">Separates idle money from deployed money</span>
       <span class="chip jupiter">Shows the Jupiter borrowing and collateral path</span>
       <span class="chip aster">Shows the Aster hedge path</span>
-      <span class="chip program">Keeps the confirmed downstream wallet path visible</span>
+      <span class="chip program">Separates money movement from control and approvals</span>
     </div>
     <div class="chart-wrap">
       <div class="mermaid-wrap">
@@ -780,13 +780,17 @@ flowchart LR
     B --> D["Idle funds bucket<br/>~500 USDC stays in Voltr vault"]
     B --> E["Deployed strategy bucket<br/>~2,000 USDC enters strategy"]
 
-    subgraph K["Cobo custody umbrella"]
-        J["Cobo + Squads approval layer<br/>Controls treasury actions"]
-        E --> F["Treasury stack<br/>B7bM...VRJG"]
+    subgraph K["Cobo MPC umbrella"]
+        P["Prime manager wallet<br/>2rc91...mau"]
+        J["Cobo policy + Squads multisig<br/>Keyvault approval required for sensitive actions"]
+        E --> F["Treasury wallet<br/>B7bM...VRJG"]
         F --> G["Jupiter path<br/>Borrowing / collateral management"]
-        F --> H["Aster hedge wallet<br/>CVQM...UpsA"]
+        F --> H["Prime Aster wallet<br/>CVQM...UpsA"]
         H --> I["Aster Treasury Program<br/>Hedge execution"]
-        J -.-> F
+        B -. "Prime operates vault side" .-> P
+        P -. "Requests deployment and strategy actions" .-> J
+        J -. "Approves or blocks sensitive moves" .-> F
+        J -.-> H
     end
 
     classDef investor fill:#fff8ee,stroke:#d8b98a,color:#1f2735;
@@ -803,7 +807,7 @@ flowchart LR
     class E,F treasury;
     class G jupiter;
     class H,I aster;
-    class J control;
+    class P,J control;
     style K fill:#f8f2ff,stroke:#d2bde8,stroke-width:2px,color:#1f2735;
         </div>
       </div>
@@ -818,18 +822,22 @@ flowchart LR
         </div>
         <div class="mermaid-note">
           <strong>Where Cobo sits</strong>
-          <p>The light <code>Cobo custody umbrella</code> box starts only after money moves into the deployed strategy path. The idle bucket is shown outside that box because it appears to remain inside the Voltr vault layer.</p>
+          <p>The light <code>Cobo MPC umbrella</code> box starts only after money moves into the deployed strategy path. The idle bucket is shown outside that box because it appears to remain inside the Voltr vault layer.</p>
+        </div>
+        <div class="mermaid-note">
+          <strong>Where the two named wallets fit</strong>
+          <p><code>2rc91...mau</code> sits on the control side as Prime's vault manager wallet. <code>CVQM...UpsA</code> sits on the hedge side as Prime's Aster execution wallet inside the same Cobo MPC stack.</p>
         </div>
       </div>
     </div>
     <div class="guardrail-grid" style="margin-top: 18px;">
       <article class="guardrail">
-        <strong>Required signer</strong>
-        <p>Keyvault should be one of the required multisig signers.</p>
+        <strong>Required Keyvault approval</strong>
+        <p>Keyvault should be required for withdrawals, whitelist changes, and other sensitive actions.</p>
       </article>
       <article class="guardrail">
         <strong>No Prime-only threshold</strong>
-        <p>Prime should not control enough signers or approvers to act alone.</p>
+        <p>Prime should be able to operate the strategy, but not satisfy the approval threshold alone.</p>
       </article>
       <article class="guardrail">
         <strong>Cobo admin split</strong>
@@ -844,7 +852,7 @@ flowchart LR
         <p>Squads members, thresholds, and Cobo policy changes should require Keyvault approval.</p>
       </article>
     </div>
-    <p class="note">What is directly confirmed on-chain: depositors send in <code>2,500 USDC</code>; the vault mints about <code>2,500.020255192</code> LP/share tokens back to depositor wallets; the April 15, 2026 vault snapshot shows about <code>2,000.000002 USDC</code> in the enabled strategy position and the remaining roughly <code>500 USDC</code> as idle or undeployed capital still at the vault layer; the deployed strategy leg routes into <code>B7bM...VRJG</code>; <code>B7bM...VRJG</code> holds JLP and executes strategy transactions; <code>B7bM...VRJG</code> sends JLP to <code>CVQM...UpsA</code>; and <code>CVQM...UpsA</code> touches the Aster Treasury Program. What is added here as the safer design assumption: Cobo and Squads both sit around the deployed treasury stack, with Keyvault as a required approver and Prime unable to operate unilaterally.</p>
+    <p class="note">What is directly confirmed on-chain: depositors send in <code>2,500 USDC</code>; the vault mints about <code>2,500.020255192</code> LP/share tokens back to depositor wallets; the April 15, 2026 vault snapshot shows about <code>2,000.000002 USDC</code> in the enabled strategy position and the remaining roughly <code>500 USDC</code> as idle or undeployed capital still at the vault layer; the deployed strategy leg routes into <code>B7bM...VRJG</code>; <code>B7bM...VRJG</code> holds JLP and executes strategy transactions; <code>B7bM...VRJG</code> sends JLP to <code>CVQM...UpsA</code>; and <code>CVQM...UpsA</code> touches the Aster Treasury Program. What is added here from your signed control description: <code>2rc91...mau</code> is Prime's vault manager wallet inside the Cobo MPC stack, <code>CVQM...UpsA</code> is Prime's Aster execution wallet inside that same stack, and Keyvault is added as a required controller for sensitive actions.</p>
   </section>
 
   <section class="panel">
@@ -877,18 +885,22 @@ flowchart LR
         </tr>
         <tr>
           <td>4. Vault -> Treasury stack</td>
-          <td>Based on the same April 15, 2026 snapshot, about <code>2,000.000002 USDC</code> is deployed into the enabled strategy position. That deployed leg is what routes into the treasury stack around <code>B7bM...VRJG</code>.</td>
+          <td>Based on the same April 15, 2026 snapshot, about <code>2,000.000002 USDC</code> is deployed into the enabled strategy position. That deployed leg is what routes into the treasury wallet around <code>B7bM...VRJG</code>.</td>
         </tr>
         <tr>
-          <td>5. Treasury stack -> Jupiter side</td>
-          <td>Part of the deployed treasury is used in a Jupiter-related strategy. In the safer design, this should happen only after the treasury stack approves the action through Cobo policy plus Squads multisig approval. The cleanest observed example is on April 14, 2026 at 12:56:00 PDT: 100 USDC goes out and Jupiter-side assets come back, including 100.038214 JupUSD and 26.098895 JLP.</td>
+          <td>5. Prime control + Keyvault approval</td>
+          <td><code>2rc91...mau</code> appears on the control side as Prime's vault manager wallet. In the described setup, Prime can request strategy actions, but Keyvault approval is required for sensitive moves through the Cobo plus Squads control layer.</td>
         </tr>
         <tr>
-          <td>6. Treasury stack -> Aster hedge</td>
-          <td>Another part of the deployed treasury goes to <code>CVQM...UpsA</code> as JLP, which appears to be the Aster hedge wallet. In the safer design, this should still be controlled by the same treasury stack and not be a free-standing wallet path Prime can use without Keyvault approval.</td>
+          <td>6. Treasury stack -> Jupiter side</td>
+          <td>Part of the deployed treasury is used in a Jupiter-related strategy. In the described setup, this should happen only after the treasury stack clears the Cobo policy plus Squads multisig approval flow. The cleanest observed example is on April 14, 2026 at 12:56:00 PDT: 100 USDC goes out and Jupiter-side assets come back, including 100.038214 JupUSD and 26.098895 JLP.</td>
         </tr>
         <tr>
-          <td>7. Aster hedge -> Aster program</td>
+          <td>7. Treasury stack -> Aster hedge</td>
+          <td>Another part of the deployed treasury goes to <code>CVQM...UpsA</code> as JLP. Based on your signed docs, this is Prime's Aster execution wallet inside the same Cobo MPC stack rather than a separate uncontrolled wallet branch.</td>
+        </tr>
+        <tr>
+          <td>8. Aster hedge -> Aster program</td>
           <td><code>CVQM...UpsA</code> then interacts with the Aster Treasury Program <code>EhUtR...bmN2c</code>, which is the hedge/program side of the flow.</td>
         </tr>
       </tbody>
